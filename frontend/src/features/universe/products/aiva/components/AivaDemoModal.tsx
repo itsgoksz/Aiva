@@ -22,17 +22,17 @@ interface Scenario {
 const SCENARIOS: Scenario[] = [
   {
     id: 'dental',
-    business: 'Dr. Malik Dental & Smile Studio',
+    business: 'Dr. Mohan Dental & Smile Studio',
     location: '100ft Road, Indiranagar, Bangalore',
     callerName: 'Rohan Govind',
     callerPhone: '+91 98452 11094',
     service: 'Root Canal & Crown Consultation',
     fee: '₹1,800',
     dialogue: [
-      { speaker: 'caller', text: 'Hi! I have severe tooth sensitivity since yesterday. Does Dr. Malik have any consultation slots open this Friday morning?' },
-      { speaker: 'aiva', text: 'Hello Rohan! I can help you with that right away. Dr. Malik has emergency consultation slots this Friday at 10:15 AM or 11:45 AM. Would 10:15 AM work for you?' },
+      { speaker: 'caller', text: 'Hi! I have severe tooth sensitivity since yesterday. Does Dr. Mohan have any consultation slots open this Friday morning?' },
+      { speaker: 'aiva', text: 'Hello Rohan! I can help you with that right away. Dr. Mohan has emergency consultation slots this Friday at 10:15 AM or 11:45 AM. Would 10:15 AM work for you?' },
       { speaker: 'caller', text: '10:15 AM is perfect. Please book that.' },
-      { speaker: 'aiva', text: 'You are all set for Friday at 10:15 AM with Dr. Malik. I have sent the clinic location map and appointment token directly to your WhatsApp at +91 98452 11094.' }
+      { speaker: 'aiva', text: 'You are all set for Friday at 10:15 AM with Dr. Mohan. I have sent the clinic location map and appointment token directly to your WhatsApp at +91 98452 11094.' }
     ]
   },
   {
