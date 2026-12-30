@@ -34,7 +34,7 @@ const products: Product[] = [
     id: 'wellora',
     name: 'Wellora',
     emoji: '🌿',
-    tagline: 'Voice-first nutrition companion: speak your meals naturally, track macros, and get non-judgmental guidance.',
+    tagline: 'Fast food logging for the way India eats: type or say your meal, and see its calories and macros.',
     color: '#2ECC71',
     glowColor: 'rgba(46, 204, 113, 0.25)',
     route: '/products/wellora',

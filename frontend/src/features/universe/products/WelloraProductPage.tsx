@@ -1,28 +1,24 @@
 /**
- * WelloraProductPage — Next-Gen Wellora Product Landing Page
- * 
- * Deep Organic Obsidian design language (#060C08).
- * Real-time speech-to-macro logger, interactive metabolic telemetry,
- * and empathetic companion intelligence.
+ * WelloraProductPage: what Wellora is, why it was built and how it works.
+ * Every claim and number here should match the Wellora app and its README.
  */
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import WelloraHeroSection from "./wellora/components/WelloraHeroSection";
-import WelloraProblemSection from "./wellora/components/WelloraProblemSection";
-import WelloraDashboardPreviewSection from "./wellora/components/WelloraDashboardPreviewSection";
-import WelloraConversationSection from "./wellora/components/WelloraConversationSection";
-import WelloraArchitecture from "./wellora/components/WelloraArchitecture";
+import WelloraStorySection from "./wellora/components/WelloraStorySection";
+import WelloraLoggingSection from "./wellora/components/WelloraLoggingSection";
+import WelloraScreensSection from "./wellora/components/WelloraScreensSection";
+import WelloraTrustSection from "./wellora/components/WelloraTrustSection";
 import WelloraFinalCTA from "./wellora/components/WelloraFinalCTA";
-import WelloraDemoModal from "./wellora/components/WelloraDemoModal";
 import WelloraFooter from "./wellora/components/WelloraFooter";
+import { glideTo } from "./wellora/glideTo";
 import ProductAtmosphere from "./components/ProductAtmosphere";
 import ProductCinematicCardStage from "./components/ProductCinematicCardStage";
 
 export default function WelloraProductPage() {
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const [showEnterTransition, setShowEnterTransition] = useState(true);
 
   // Scroll to top on mount & enforce Wellora color tokens
@@ -35,11 +31,6 @@ export default function WelloraProductPage() {
     document.documentElement.style.setProperty("--color-bg-primary", "#060C08");
     document.documentElement.style.setProperty("--color-bg-secondary", "#09130D");
     document.documentElement.style.setProperty("--color-bg-tertiary", "#0E1A12");
-
-    if (window.location.hash === "#demo") {
-      setIsDemoModalOpen(true);
-      window.history.replaceState(null, "", window.location.pathname);
-    }
 
     return () => {
       // Revert to default/Aiva on unmount
@@ -169,41 +160,42 @@ export default function WelloraProductPage() {
             <span 
               className="hidden md:inline text-[10px] font-mono px-2 py-0.5 rounded uppercase font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/25"
             >
-              Voice Nutrition
+              Food logging
             </span>
           </div>
 
           {/* Actions */}
           <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-            <button
-              onClick={() => setIsDemoModalOpen(true)}
-              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-[#060C08] transition-colors duration-200 cursor-pointer flex items-center gap-1.5 hover:bg-[#27ae60] active:opacity-90"
-              style={{ backgroundColor: "#2ECC71", boxShadow: "0 4px 14px rgba(46, 204, 113, 0.35)" }}
+            <a
+              href="#try"
+              onClick={glideTo("try", { clearNav: true })}
+              className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-[#060C08] bg-[#2ECC71] hover:bg-[#27ae60] transition-colors duration-200"
+              style={{ boxShadow: "0 4px 14px rgba(46, 204, 113, 0.35)" }}
             >
-              <Sparkles size={14} />
-              <span>Get Beta Access</span>
-            </button>
+              Try a meal
+            </a>
           </div>
         </nav>
 
         {/* Master Product Sections */}
         <main>
-          <WelloraHeroSection onOpenDemo={() => setIsDemoModalOpen(true)} />
+          <WelloraHeroSection />
+          <div id="story">
           <ProductCinematicCardStage
             accentColor="#2ECC71"
             planetOffset={3}
             stages={[
-              { id: "problem", short: "REALITY", content: <WelloraProblemSection /> },
-              { id: "dashboard", short: "EXPERIENCE", content: <WelloraDashboardPreviewSection /> },
-              { id: "companion", short: "COMPANION", content: <WelloraConversationSection /> },
-              { id: "architecture", short: "ENGINE", content: <WelloraArchitecture /> },
+              { id: "story", short: "STORY", content: <WelloraStorySection /> },
+              { id: "logging", short: "LOGGING", content: <WelloraLoggingSection /> },
+              { id: "screens", short: "THE APP", content: <WelloraScreensSection /> },
+              { id: "trust", short: "TRUST", content: <WelloraTrustSection /> },
             ]}
           />
-          <WelloraFinalCTA onOpenDemo={() => setIsDemoModalOpen(true)} />
+          </div>
+          <WelloraFinalCTA />
         </main>
 
         <WelloraFooter />
-        <WelloraDemoModal isOpen={isDemoModalOpen} onClose={() => setIsDemoModalOpen(false)} />
       </div>
     </div>
   );

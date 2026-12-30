@@ -48,8 +48,8 @@ const PRODUCTS: ProductItem[] = [
   {
     id: 'wellora',
     name: 'Wellora',
-    tagline: 'Voice Nutrition & Zero-Guilt Companion',
-    category: 'Metabolic Health',
+    tagline: 'Food Logging for the Way India Eats',
+    category: 'Food & Wellness',
     emoji: '🌿',
     color: '#2ECC71',
     route: '/products/wellora',
